@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Freddy's Bicycles — Editorial Spec Poster</title>
-  <meta name="description" content="Freddy's Bicycles dark studio spec-sheet poster featuring the Apex 29 Trail MTB, BMX, Chrome Bike, and Surron Electric Bike.">
+  <meta name="description" content="Freddy's Bicycles dark studio spec-sheet poster with interactive category selection for Trail MTB, BMX, Chrome Bike, and Surron Electric Bike.">
   <meta name="theme-color" content="#121210">
   <style>
     :root {
@@ -122,7 +122,6 @@
       -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 90%);
     }
 
-    /* Oversized vertical background wordmark bleeding behind bike */
     .poster-wordmark-vertical {
       position: absolute;
       top: -6%;
@@ -163,7 +162,6 @@
       white-space: nowrap;
     }
 
-    /* Top Poster Chrome */
     .poster-topbar {
       position: relative;
       z-index: 10;
@@ -248,7 +246,6 @@
       flex-shrink: 0;
     }
 
-    /* Main Hero Stage + Right Detail Crop Rail */
     .poster-stage {
       position: relative;
       z-index: 4;
@@ -308,7 +305,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem 1.5rem;
+      gap: 0.6rem 1.5rem;
       margin-top: 0.75rem;
       padding-top: 0.85rem;
       border-top: 1px solid var(--border);
@@ -333,15 +330,23 @@
       color: var(--text-soft);
     }
 
-    .stage-caption-hint {
+    .stage-jump {
       font-family: var(--font-mono);
       font-size: 0.7rem;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--olive);
+      padding-bottom: 0.15rem;
+      border-bottom: 1px solid var(--border-accent);
+      white-space: nowrap;
+      transition: color 180ms var(--ease), border-color 180ms var(--ease);
     }
 
-    /* Right-side vertical stack of 5 tight close-up crop tiles */
+    .stage-jump:hover {
+      color: var(--text);
+      border-bottom-color: var(--bronze);
+    }
+
     .detail-rail {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -491,7 +496,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Price + Full-width CTA bar beneath specs */
     .flagship-buybar {
       margin-top: 1.15rem;
       display: grid;
@@ -565,7 +569,7 @@
       flex-shrink: 0;
     }
 
-    /* ---------- CATALOG STRIP ---------- */
+    /* ---------- CATALOG + CATEGORY SELECTION ---------- */
     .catalog-section {
       padding-block: clamp(3.5rem, 8vw, 6rem);
     }
@@ -574,7 +578,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.6rem;
-      margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+      margin-bottom: 1.5rem;
       padding-bottom: 1.25rem;
       border-bottom: 1px solid var(--border);
     }
@@ -614,10 +618,132 @@
       color: var(--muted);
     }
 
+    /* Category Selection Toolbar */
+    .category-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: clamp(1.5rem, 3.5vw, 2.25rem);
+    }
+
+    @media (min-width: 820px) {
+      .category-toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .category-scroll {
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      margin-inline: -2px;
+      padding: 2px;
+    }
+
+    .category-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-bar {
+      position: relative;
+      display: inline-flex;
+      flex-wrap: nowrap;
+      gap: 0.25rem;
+      padding: 0.32rem;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-strong);
+      border-radius: calc(var(--radius-sm) + 4px);
+    }
+
+    .category-indicator {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      border-radius: var(--radius-sm);
+      background: var(--olive);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(0, 0, 0);
+      will-change: transform, width, height;
+    }
+
+    .category-indicator.is-ready {
+      opacity: 1;
+    }
+
+    .category-indicator.is-animated {
+      transition:
+        transform 300ms var(--ease),
+        width 300ms var(--ease),
+        height 300ms var(--ease),
+        opacity 180ms var(--ease);
+    }
+
+    .cat-btn {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.5rem 1.05rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 180ms var(--ease);
+    }
+
+    .cat-btn:hover {
+      color: var(--text);
+    }
+
+    .cat-btn[aria-pressed="true"] {
+      color: #10100d;
+    }
+
+    .cat-count {
+      font-size: 0.66rem;
+      opacity: 0.72;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cat-btn[aria-pressed="true"] .cat-count {
+      opacity: 0.86;
+    }
+
+    .category-status {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .category-status strong {
+      color: var(--bronze);
+      font-weight: 600;
+    }
+
+    /* Catalog Grid */
     .catalog-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: clamp(1.25rem, 2.8vw, 1.85rem);
+      align-items: stretch;
     }
 
     @media (min-width: 768px) {
@@ -625,7 +751,7 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .poster-card.is-wide {
+      .poster-card.is-solo {
         grid-column: span 2;
       }
     }
@@ -639,12 +765,17 @@
       border-radius: var(--radius);
       padding: clamp(1.1rem, 2.5vw, 1.65rem);
       overflow: hidden;
+      will-change: transform, opacity;
       transition: border-color 220ms var(--ease), background-color 220ms var(--ease);
     }
 
     .poster-card:hover {
       border-color: var(--border-accent);
       background: var(--surface-hover);
+    }
+
+    .poster-card[hidden] {
+      display: none;
     }
 
     .poster-card-top {
@@ -704,12 +835,8 @@
       cursor: zoom-in;
     }
 
-    .poster-card.is-wide .card-visual {
-      aspect-ratio: 16 / 8;
-    }
-
     @media (min-width: 900px) {
-      .poster-card.is-wide .card-visual {
+      .poster-card.is-solo .card-visual {
         aspect-ratio: 21 / 8.5;
       }
     }
@@ -731,7 +858,7 @@
       user-select: none;
     }
 
-    .poster-card.is-wide .card-bg-word {
+    .poster-card.is-solo .card-bg-word {
       font-size: clamp(5rem, 13vw, 11.5rem);
     }
 
@@ -783,7 +910,7 @@
     }
 
     @media (min-width: 900px) {
-      .poster-card.is-wide .card-specs {
+      .poster-card.is-solo .card-specs {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 0 1.5rem;
       }
@@ -832,14 +959,14 @@
     }
 
     @media (min-width: 900px) {
-      .poster-card.is-wide .card-footer {
+      .poster-card.is-solo .card-footer {
         flex-direction: row;
         align-items: flex-end;
         justify-content: space-between;
         gap: 2rem;
       }
 
-      .poster-card.is-wide .card-footer .btn-wa-card {
+      .poster-card.is-solo .card-footer .btn-wa-card {
         width: auto;
         min-width: 280px;
       }
@@ -854,7 +981,7 @@
     }
 
     @media (min-width: 900px) {
-      .poster-card.is-wide .card-price-row {
+      .poster-card.is-solo .card-price-row {
         flex-direction: column;
         align-items: flex-start;
         gap: 0.15rem;
@@ -1075,7 +1202,6 @@
 <body>
   <div class="grain-layer" id="grain-layer" aria-hidden="true"></div>
 
-  <!-- Shared SVG definitions for studio gradients & metallic finishes -->
   <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
     <defs>
       <linearGradient id="g-frame-olive" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1171,12 +1297,9 @@
             type="button"
             aria-label="Open enlarged Apex 29 Trail Edition view"
           >
-            <!-- Flagship MTB Studio Illustration -->
             <svg class="hero-bike-svg" id="svg-flagship" viewBox="0 0 920 500" role="img" aria-label="Apex 29 matte obsidian and brushed-olive trail mountain bike">
               <ellipse cx="460" cy="442" rx="355" ry="20" fill="url(#g-shadow)"/>
               <ellipse cx="460" cy="278" rx="390" ry="180" fill="url(#g-spot)"/>
-
-              <!-- Rear Wheel (29") -->
               <g id="rear-wheel">
                 <circle cx="228" cy="326" r="114" fill="none" stroke="#181815" stroke-width="26"/>
                 <circle cx="228" cy="326" r="114" fill="none" stroke="url(#g-tire)" stroke-width="24" stroke-dasharray="14 6"/>
@@ -1192,19 +1315,14 @@
                   <line x1="264" y1="241" x2="220" y2="320"/><line x1="192" y1="411" x2="236" y2="332"/>
                   <line x1="143" y1="362" x2="222" y2="316"/><line x1="313" y1="290" x2="234" y2="336"/>
                 </g>
-                <!-- Rear Disc Rotor -->
                 <circle cx="228" cy="326" r="34" fill="none" stroke="url(#g-steel)" stroke-width="4" stroke-dasharray="10 3"/>
                 <circle cx="228" cy="326" r="24" fill="none" stroke="#4a4a44" stroke-width="2"/>
-                <!-- Rear Cassette -->
                 <circle cx="228" cy="326" r="26" fill="#23231f" stroke="#5b5b53" stroke-width="2"/>
                 <circle cx="228" cy="326" r="19" fill="#2f2f2a" stroke="#7d7d74" stroke-width="1.5"/>
                 <circle cx="228" cy="326" r="12" fill="url(#g-bronze)"/>
                 <circle cx="228" cy="326" r="5" fill="#121210"/>
-                <!-- Valve stem -->
                 <line x1="228" y1="418" x2="228" y2="404" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
               </g>
-
-              <!-- Front Wheel (29") -->
               <g id="front-wheel">
                 <circle cx="692" cy="326" r="114" fill="none" stroke="#181815" stroke-width="26"/>
                 <circle cx="692" cy="326" r="114" fill="none" stroke="url(#g-tire)" stroke-width="24" stroke-dasharray="14 6"/>
@@ -1220,73 +1338,49 @@
                   <line x1="728" y1="241" x2="684" y2="320"/><line x1="656" y1="411" x2="700" y2="332"/>
                   <line x1="607" y1="362" x2="686" y2="316"/><line x1="777" y1="290" x2="698" y2="336"/>
                 </g>
-                <!-- Front Disc Rotor (203mm) -->
                 <circle cx="692" cy="326" r="38" fill="none" stroke="url(#g-steel)" stroke-width="5" stroke-dasharray="11 3.5"/>
                 <circle cx="692" cy="326" r="24" fill="none" stroke="#5c5c55" stroke-width="2.5"/>
                 <circle cx="692" cy="326" r="13" fill="url(#g-frame-dark)" stroke="var(--olive)" stroke-width="2"/>
                 <circle cx="692" cy="326" r="5" fill="var(--bronze)"/>
                 <line x1="692" y1="418" x2="692" y2="404" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
               </g>
-
-              <!-- Rear Brake Caliper -->
               <rect x="200" y="286" width="22" height="14" rx="4" transform="rotate(-32 211 293)" fill="#2a2a25" stroke="var(--olive)" stroke-width="1.5"/>
-
-              <!-- Rear Triangle -->
               <line x1="228" y1="326" x2="406" y2="342" stroke="url(#g-frame-dark)" stroke-width="14" stroke-linecap="round"/>
               <line x1="228" y1="326" x2="406" y2="342" stroke="rgba(163,168,107,0.35)" stroke-width="2" stroke-linecap="round"/>
               <line x1="228" y1="326" x2="366" y2="208" stroke="url(#g-frame-olive)" stroke-width="10" stroke-linecap="round"/>
-
-              <!-- Chain & Rear Derailleur -->
               <path d="M 228 302 L 406 318" stroke="#9e9c92" stroke-width="3" stroke-dasharray="5 3"/>
               <path d="M 228 350 L 246 378 L 406 366" fill="none" stroke="#7d7b72" stroke-width="3" stroke-dasharray="5 3" stroke-linejoin="round"/>
               <path d="M 228 332 L 242 356 L 250 382" fill="none" stroke="#2c2c27" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
               <circle cx="242" cy="356" r="6" fill="var(--bronze)"/>
               <circle cx="250" cy="382" r="6.5" fill="var(--olive)"/>
-
-              <!-- Dropper Seatpost + Saddle -->
               <line x1="354" y1="184" x2="338" y2="124" stroke="url(#g-bronze)" stroke-width="9" stroke-linecap="round"/>
               <line x1="360" y1="204" x2="352" y2="178" stroke="#181815" stroke-width="15" stroke-linecap="round"/>
               <rect x="344" y="176" width="19" height="8" rx="2" transform="rotate(-16 353 180)" fill="#3b3b34" stroke="var(--olive)" stroke-width="1.2"/>
               <path d="M 294 114 C 316 122, 356 122, 384 116 C 392 114, 392 121, 380 126 C 348 134, 310 132, 290 122 C 284 119, 286 112, 294 114 Z" fill="#1e1e1a" stroke="#5b5b52" stroke-width="1.4"/>
               <path d="M 322 128 L 355 129" stroke="var(--bronze)" stroke-width="2" stroke-linecap="round"/>
-
-              <!-- Main Hydroformed Frame Triangle -->
               <line x1="406" y1="342" x2="358" y2="184" stroke="url(#g-frame-dark)" stroke-width="18" stroke-linecap="round"/>
               <line x1="406" y1="342" x2="624" y2="198" stroke="url(#g-frame-olive)" stroke-width="28" stroke-linecap="round"/>
               <line x1="414" y1="336" x2="616" y2="203" stroke="rgba(242,240,234,0.22)" stroke-width="2.5" stroke-linecap="round"/>
               <line x1="364" y1="204" x2="606" y2="162" stroke="url(#g-frame-olive)" stroke-width="19" stroke-linecap="round"/>
               <line x1="370" y1="199" x2="598" y2="159" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-linecap="round"/>
-              <!-- Frame Gusset & Head Tube -->
               <line x1="598" y1="146" x2="624" y2="204" stroke="#181815" stroke-width="28" stroke-linecap="round"/>
               <line x1="600" y1="150" x2="622" y2="200" stroke="var(--olive)" stroke-width="3" stroke-linecap="round" stroke-opacity="0.6"/>
-              <!-- Subtle Frame Typo Accent -->
               <text x="488" y="294" transform="rotate(-33 488 294)" fill="#121210" font-family="DIN Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="18" letter-spacing="4" opacity="0.72">APEX 29</text>
-
-              <!-- Internal Brake Cable Hint -->
               <path d="M 602 140 C 578 134, 570 144, 588 158" fill="none" stroke="rgba(242,240,234,0.35)" stroke-width="2"/>
-
-              <!-- Suspension Fork (140mm Bronze Stanchions + Charcoal Lowers) -->
               <line x1="622" y1="198" x2="656" y2="262" stroke="url(#g-bronze)" stroke-width="14" stroke-linecap="round"/>
               <line x1="615" y1="198" x2="634" y2="190" stroke="#2d2d27" stroke-width="10" stroke-linecap="round"/>
-              <!-- Fork Crown & Rebound Knob -->
               <circle cx="628" cy="186" r="5" fill="var(--olive)"/>
               <line x1="650" y1="250" x2="692" y2="326" stroke="url(#g-frame-dark)" stroke-width="22" stroke-linecap="round"/>
               <path d="M 636 254 Q 656 238 669 256" fill="none" stroke="#3c3c36" stroke-width="7" stroke-linecap="round"/>
               <line x1="652" y1="253" x2="690" y2="322" stroke="rgba(163,168,107,0.45)" stroke-width="2" stroke-linecap="round"/>
-              <!-- Front Brake Caliper -->
               <rect x="650" y="294" width="16" height="24" rx="4" transform="rotate(-24 658 306)" fill="#2a2a25" stroke="var(--bronze)" stroke-width="1.5"/>
-              <!-- Axle Cap -->
               <circle cx="692" cy="326" r="7" fill="#181815" stroke="var(--olive)" stroke-width="2"/>
-
-              <!-- Stem, Riser Bar & Cockpit -->
               <line x1="598" y1="146" x2="590" y2="128" stroke="#262621" stroke-width="16" stroke-linecap="round"/>
               <path d="M 590 124 L 624 120" stroke="url(#g-frame-dark)" stroke-width="13" stroke-linecap="round"/>
               <path d="M 624 120 L 570 106 L 548 110" fill="none" stroke="#2c2c27" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
               <line x1="564" y1="107" x2="540" y2="112" stroke="var(--olive)" stroke-width="12" stroke-linecap="round"/>
               <path d="M 578 112 L 598 124" stroke="var(--bronze)" stroke-width="3" stroke-linecap="round"/>
               <circle cx="622" cy="120" r="5" fill="#121210" stroke="var(--bronze)" stroke-width="1.6"/>
-
-              <!-- Bottom Bracket, 1x Chainring, Crank Arm & Pedal -->
               <circle cx="406" cy="342" r="27" fill="#181815" stroke="var(--olive)" stroke-width="2.5" stroke-dasharray="5 3"/>
               <circle cx="406" cy="342" r="19" fill="#23231f" stroke="#5c5c54" stroke-width="1.5"/>
               <line x1="406" y1="342" x2="438" y2="394" stroke="url(#g-frame-dark)" stroke-width="13" stroke-linecap="round"/>
@@ -1301,11 +1395,10 @@
               <span class="stage-caption-kicker" id="stage-kicker">01 &middot; Suspension</span>
               <span class="stage-caption-text" id="stage-text">140mm air-spring fork with bronze-anodized stanchions and compression lockout.</span>
             </div>
-            <span class="stage-caption-hint">Tap bike or tiles to zoom</span>
+            <a class="stage-jump" href="#catalog">Select Category &darr;</a>
           </div>
         </div>
 
-        <!-- 5 Close-Up Detail Crop Tiles -->
         <aside class="detail-rail" aria-label="Component close-up crops">
           <button class="detail-tile" type="button" data-detail="suspension" aria-pressed="true">
             <div class="detail-tile-art">
@@ -1471,22 +1564,137 @@
       </div>
     </section>
 
-    <!-- ========== CATALOG STRIP (3 MORE BIKES) ========== -->
+    <!-- ========== CATALOG STRIP + INTERACTIVE CATEGORY SELECTION ========== -->
     <section class="catalog-section" id="catalog" aria-labelledby="catalog-heading">
       <div class="wrap">
         <div class="catalog-head">
           <div>
-            <p class="catalog-eyebrow">Full Poster Lineup</p>
-            <h2 class="catalog-title" id="catalog-heading">Three More Machines</h2>
+            <p class="catalog-eyebrow">Full Spec Archive</p>
+            <h2 class="catalog-title" id="catalog-heading">Browse By Category</h2>
           </div>
           <p class="catalog-sub">
-            Same obsidian-spec presentation across street, custom chrome, and electric torque. Tap any card visual to enlarge or message directly on WhatsApp.
+            Switch categories below to isolate a single full-width poster sheet or view all four machines side by side.
           </p>
         </div>
 
-        <div class="catalog-grid">
+        <div class="category-toolbar">
+          <div class="category-scroll">
+            <div class="category-bar" id="category-bar" role="group" aria-label="Select bicycle category">
+              <span class="category-indicator" id="category-indicator" aria-hidden="true"></span>
+              <button class="cat-btn" type="button" data-cat="all" aria-pressed="true">
+                <span>All</span>
+                <span class="cat-count">04</span>
+              </button>
+              <button class="cat-btn" type="button" data-cat="mtb" aria-pressed="false">
+                <span>Trail MTB</span>
+                <span class="cat-count">01</span>
+              </button>
+              <button class="cat-btn" type="button" data-cat="bmx" aria-pressed="false">
+                <span>BMX</span>
+                <span class="cat-count">01</span>
+              </button>
+              <button class="cat-btn" type="button" data-cat="chrome" aria-pressed="false">
+                <span>Chrome</span>
+                <span class="cat-count">01</span>
+              </button>
+              <button class="cat-btn" type="button" data-cat="electric" aria-pressed="false">
+                <span>Electric</span>
+                <span class="cat-count">01</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="category-status" id="category-status" aria-live="polite">
+            Showing <strong>04 / 04</strong> sheets &mdash; All Builds
+          </p>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid">
+          <!-- Apex 29 Trail MTB -->
+          <article class="poster-card" data-category="mtb">
+            <div class="poster-card-top">
+              <span class="card-index"><strong>01</strong> / Trail Hardtail</span>
+              <button class="card-zoom-btn" type="button" data-zoom-bike="flagship">Inspect</button>
+            </div>
+
+            <div class="card-visual" role="button" tabindex="0" data-zoom-bike="flagship" aria-label="Enlarge Apex 29 Trail Edition studio visual">
+              <span class="card-bg-word" aria-hidden="true">TRAIL</span>
+              <svg id="svg-mtb-card" viewBox="0 0 920 500" role="img" aria-label="Apex 29 Trail Mountain Bike">
+                <ellipse cx="460" cy="442" rx="355" ry="20" fill="url(#g-shadow)"/>
+                <circle cx="228" cy="326" r="114" fill="none" stroke="url(#g-tire)" stroke-width="24" stroke-dasharray="14 6"/>
+                <circle cx="228" cy="326" r="92" fill="none" stroke="var(--olive)" stroke-width="2" stroke-opacity="0.72"/>
+                <circle cx="228" cy="326" r="24" fill="#23231f" stroke="#5b5b53" stroke-width="2"/>
+                <circle cx="228" cy="326" r="11" fill="url(#g-bronze)"/>
+                <circle cx="692" cy="326" r="114" fill="none" stroke="url(#g-tire)" stroke-width="24" stroke-dasharray="14 6"/>
+                <circle cx="692" cy="326" r="92" fill="none" stroke="var(--olive)" stroke-width="2" stroke-opacity="0.72"/>
+                <circle cx="692" cy="326" r="34" fill="none" stroke="url(#g-steel)" stroke-width="4" stroke-dasharray="10 3"/>
+                <circle cx="692" cy="326" r="12" fill="url(#g-frame-dark)" stroke="var(--olive)" stroke-width="2"/>
+                <line x1="228" y1="326" x2="406" y2="342" stroke="url(#g-frame-dark)" stroke-width="14" stroke-linecap="round"/>
+                <line x1="228" y1="326" x2="366" y2="208" stroke="url(#g-frame-olive)" stroke-width="10" stroke-linecap="round"/>
+                <line x1="354" y1="184" x2="338" y2="124" stroke="url(#g-bronze)" stroke-width="9" stroke-linecap="round"/>
+                <path d="M 294 114 C 316 122, 356 122, 384 116 C 392 114, 392 121, 380 126 C 348 134, 310 132, 290 122 Z" fill="#1e1e1a" stroke="#5b5b52" stroke-width="1.4"/>
+                <line x1="406" y1="342" x2="358" y2="184" stroke="url(#g-frame-dark)" stroke-width="18" stroke-linecap="round"/>
+                <line x1="406" y1="342" x2="624" y2="198" stroke="url(#g-frame-olive)" stroke-width="26" stroke-linecap="round"/>
+                <line x1="364" y1="204" x2="606" y2="162" stroke="url(#g-frame-olive)" stroke-width="18" stroke-linecap="round"/>
+                <line x1="598" y1="146" x2="624" y2="204" stroke="#181815" stroke-width="26" stroke-linecap="round"/>
+                <line x1="622" y1="198" x2="656" y2="262" stroke="url(#g-bronze)" stroke-width="14" stroke-linecap="round"/>
+                <line x1="650" y1="250" x2="692" y2="326" stroke="url(#g-frame-dark)" stroke-width="20" stroke-linecap="round"/>
+                <path d="M 590 124 L 624 120 L 570 106 L 548 110" fill="none" stroke="#2c2c27" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="564" y1="107" x2="540" y2="112" stroke="var(--olive)" stroke-width="12" stroke-linecap="round"/>
+                <circle cx="406" cy="342" r="24" fill="#181815" stroke="var(--olive)" stroke-width="2.5" stroke-dasharray="5 3"/>
+                <line x1="406" y1="342" x2="438" y2="394" stroke="url(#g-frame-dark)" stroke-width="12" stroke-linecap="round"/>
+                <rect x="424" y="390" width="32" height="9" rx="3" fill="#282824" stroke="var(--olive)" stroke-width="1.4"/>
+              </svg>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-name">Apex 29 Trail</h3>
+              <p class="card-tagline">Slack alloy 29er hardtail with 140mm air travel, 1&times;12 gearing, and internal dropper post.</p>
+
+              <ul class="card-specs">
+                <li>
+                  <span class="card-spec-key">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg>
+                    Travel
+                  </span>
+                  <span class="card-spec-val">140mm Air Fork</span>
+                </li>
+                <li>
+                  <span class="card-spec-key">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/></svg>
+                    Drivetrain
+                  </span>
+                  <span class="card-spec-val">1&times;12 Wide-Range</span>
+                </li>
+                <li>
+                  <span class="card-spec-key">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+                    Brakes
+                  </span>
+                  <span class="card-spec-val">4-Piston Hyd.</span>
+                </li>
+              </ul>
+
+              <div class="card-footer">
+                <div class="card-price-row">
+                  <span class="card-price-label">Guide Price</span>
+                  <span class="card-price">R 14,950</span>
+                </div>
+                <a
+                  class="btn-wa-card"
+                  href="https://wa.me/27820000000?text=Hi%20Freddy's%20Bicycles%2C%20I'd%20like%20to%20inquire%20about%20the%20Apex%2029%20Trail%20Edition%20(R%2014%2C950)."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg aria-hidden="true"><use href="#icon-wa"/></svg>
+                  <span>Inquire on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
           <!-- BMX -->
-          <article class="poster-card">
+          <article class="poster-card" data-category="bmx">
             <div class="poster-card-top">
               <span class="card-index"><strong>02</strong> / Street &amp; Park</span>
               <button class="card-zoom-btn" type="button" data-zoom-bike="bmx">Inspect</button>
@@ -1496,7 +1704,6 @@
               <span class="card-bg-word" aria-hidden="true">STREET</span>
               <svg id="svg-bmx" viewBox="0 0 800 440" role="img" aria-label="BMX 20-inch street bicycle">
                 <ellipse cx="400" cy="396" rx="285" ry="15" fill="url(#g-shadow)"/>
-                <!-- Rear 20" Wheel -->
                 <circle cx="222" cy="296" r="92" fill="none" stroke="url(#g-tire)" stroke-width="24" stroke-dasharray="12 4"/>
                 <circle cx="222" cy="296" r="74" fill="none" stroke="#2c2c27" stroke-width="6"/>
                 <circle cx="222" cy="296" r="69" fill="none" stroke="var(--olive)" stroke-width="2"/>
@@ -1508,7 +1715,6 @@
                 </g>
                 <circle cx="222" cy="296" r="14" fill="url(#g-bronze)"/>
                 <rect x="200" y="290" width="24" height="12" rx="3" fill="#2c2c27" stroke="var(--olive)" stroke-width="1.2"/>
-                <!-- Front 20" Wheel -->
                 <circle cx="578" cy="296" r="92" fill="none" stroke="url(#g-tire)" stroke-width="24" stroke-dasharray="12 4"/>
                 <circle cx="578" cy="296" r="74" fill="none" stroke="#2c2c27" stroke-width="6"/>
                 <circle cx="578" cy="296" r="69" fill="none" stroke="var(--olive)" stroke-width="2"/>
@@ -1520,29 +1726,22 @@
                 </g>
                 <circle cx="578" cy="296" r="13" fill="url(#g-frame-dark)" stroke="var(--bronze)" stroke-width="2"/>
                 <rect x="572" y="290" width="24" height="12" rx="3" fill="#2c2c27" stroke="var(--olive)" stroke-width="1.2"/>
-                <!-- Chain -->
                 <line x1="222" y1="286" x2="366" y2="288" stroke="#9e9c92" stroke-width="3" stroke-dasharray="5 2.5"/>
                 <line x1="222" y1="306" x2="366" y2="314" stroke="#7d7b72" stroke-width="3" stroke-dasharray="5 2.5"/>
-                <!-- Rear Triangle -->
                 <line x1="222" y1="296" x2="366" y2="302" stroke="url(#g-frame-dark)" stroke-width="12" stroke-linecap="round"/>
                 <line x1="222" y1="296" x2="328" y2="206" stroke="url(#g-frame-olive)" stroke-width="11" stroke-linecap="round"/>
-                <!-- Main BMX Frame -->
                 <line x1="366" y1="302" x2="322" y2="196" stroke="url(#g-frame-dark)" stroke-width="15" stroke-linecap="round"/>
                 <line x1="366" y1="302" x2="532" y2="220" stroke="url(#g-frame-olive)" stroke-width="17" stroke-linecap="round"/>
                 <line x1="322" y1="204" x2="520" y2="180" stroke="url(#g-frame-olive)" stroke-width="15" stroke-linecap="round"/>
                 <line x1="518" y1="168" x2="536" y2="226" stroke="#181815" stroke-width="22" stroke-linecap="round"/>
-                <!-- BMX Fork -->
                 <line x1="534" y1="222" x2="578" y2="296" stroke="url(#g-frame-dark)" stroke-width="16" stroke-linecap="round"/>
                 <line x1="536" y1="224" x2="576" y2="294" stroke="rgba(163,168,107,0.5)" stroke-width="2"/>
-                <!-- Tall 2-Piece Bars + Crossbar -->
                 <line x1="518" y1="168" x2="512" y2="148" stroke="#2c2c27" stroke-width="14" stroke-linecap="round"/>
                 <path d="M 512 146 L 468 74 L 444 74" fill="none" stroke="url(#g-frame-dark)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M 512 146 L 548 76 L 568 76" fill="none" stroke="url(#g-frame-dark)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
                 <line x1="482" y1="100" x2="534" y2="100" stroke="var(--bronze)" stroke-width="6" stroke-linecap="round"/>
                 <line x1="440" y1="74" x2="466" y2="74" stroke="var(--olive)" stroke-width="13" stroke-linecap="round"/>
-                <!-- Pivotal Saddle -->
                 <path d="M 284 188 Q 318 178 352 190 Q 320 202 284 196 Z" fill="#1e1e1a" stroke="#66665d" stroke-width="1.5"/>
-                <!-- 25T Sprocket & Crank -->
                 <circle cx="366" cy="302" r="20" fill="#23231f" stroke="var(--bronze)" stroke-width="2.5"/>
                 <line x1="366" y1="302" x2="404" y2="338" stroke="#2e2e29" stroke-width="11" stroke-linecap="round"/>
                 <rect x="394" y="334" width="24" height="8" rx="3" fill="var(--olive)"/>
@@ -1596,7 +1795,7 @@
           </article>
 
           <!-- Chrome Bike -->
-          <article class="poster-card">
+          <article class="poster-card" data-category="chrome">
             <div class="poster-card-top">
               <span class="card-index"><strong>03</strong> / Custom Cruiser</span>
               <button class="card-zoom-btn" type="button" data-zoom-bike="chrome">Inspect</button>
@@ -1606,7 +1805,6 @@
               <span class="card-bg-word" aria-hidden="true">CHROME</span>
               <svg id="svg-chrome" viewBox="0 0 800 440" role="img" aria-label="Polished Chrome cruiser bicycle">
                 <ellipse cx="400" cy="398" rx="305" ry="15" fill="url(#g-shadow)"/>
-                <!-- Rear 26" Wheel -->
                 <circle cx="204" cy="296" r="98" fill="none" stroke="#181815" stroke-width="25"/>
                 <circle cx="204" cy="296" r="85" fill="none" stroke="#cfccc4" stroke-width="3"/>
                 <circle cx="204" cy="296" r="78" fill="none" stroke="url(#g-chrome)" stroke-width="6"/>
@@ -1617,7 +1815,6 @@
                   <line x1="259" y1="241" x2="208" y2="298"/><line x1="149" y1="351" x2="200" y2="294"/>
                 </g>
                 <circle cx="204" cy="296" r="14" fill="url(#g-chrome)"/>
-                <!-- Front 26" Wheel -->
                 <circle cx="596" cy="296" r="98" fill="none" stroke="#181815" stroke-width="25"/>
                 <circle cx="596" cy="296" r="85" fill="none" stroke="#cfccc4" stroke-width="3"/>
                 <circle cx="596" cy="296" r="78" fill="none" stroke="url(#g-chrome)" stroke-width="6"/>
@@ -1628,7 +1825,6 @@
                   <line x1="651" y1="241" x2="600" y2="298"/><line x1="541" y1="351" x2="592" y2="294"/>
                 </g>
                 <circle cx="596" cy="296" r="14" fill="url(#g-chrome)"/>
-                <!-- Curved Mirror-Chrome Frame -->
                 <path d="M 204 296 Q 270 296 368 308" fill="none" stroke="url(#g-chrome-tube)" stroke-width="11" stroke-linecap="round"/>
                 <path d="M 204 296 Q 260 226 334 196" fill="none" stroke="url(#g-chrome-tube)" stroke-width="10" stroke-linecap="round"/>
                 <path d="M 368 308 Q 456 266 534 198" fill="none" stroke="url(#g-chrome-tube)" stroke-width="18" stroke-linecap="round"/>
@@ -1636,16 +1832,12 @@
                 <path d="M 332 222 Q 426 186 528 190" fill="none" stroke="url(#g-chrome-tube)" stroke-width="9" stroke-linecap="round"/>
                 <line x1="368" y1="308" x2="318" y2="176" stroke="url(#g-chrome)" stroke-width="14" stroke-linecap="round"/>
                 <line x1="524" y1="158" x2="540" y2="210" stroke="url(#g-chrome)" stroke-width="20" stroke-linecap="round"/>
-                <!-- Chrome Fork -->
                 <path d="M 538 206 Q 558 262 596 296" fill="none" stroke="url(#g-chrome)" stroke-width="14" stroke-linecap="round"/>
-                <!-- Swept Cruiser Bars -->
                 <line x1="524" y1="158" x2="516" y2="118" stroke="url(#g-chrome)" stroke-width="11" stroke-linecap="round"/>
                 <path d="M 516 118 Q 486 92 430 112" fill="none" stroke="url(#g-chrome)" stroke-width="9" stroke-linecap="round"/>
                 <line x1="422" y1="115" x2="446" y2="106" stroke="#242420" stroke-width="12" stroke-linecap="round"/>
-                <!-- Cruiser Saddle -->
                 <line x1="318" y1="176" x2="306" y2="146" stroke="url(#g-chrome)" stroke-width="8" stroke-linecap="round"/>
                 <path d="M 264 134 C 288 148, 326 146, 352 138 C 338 158, 286 158, 260 144 Z" fill="#1e1e1a" stroke="var(--bronze)" stroke-width="1.5"/>
-                <!-- Chrome Chain Guard -->
                 <path d="M 204 282 L 368 282 A 26 26 0 1 1 368 334 L 284 316" fill="rgba(218,216,208,0.16)" stroke="url(#g-chrome)" stroke-width="3"/>
                 <circle cx="368" cy="308" r="14" fill="url(#g-chrome)"/>
                 <line x1="368" y1="308" x2="398" y2="352" stroke="url(#g-chrome)" stroke-width="9" stroke-linecap="round"/>
@@ -1699,10 +1891,10 @@
             </div>
           </article>
 
-          <!-- Surron Electric Bike (wide centerpiece poster card) -->
-          <article class="poster-card is-wide">
+          <!-- Surron Electric Bike -->
+          <article class="poster-card" data-category="electric">
             <div class="poster-card-top">
-              <span class="card-index"><strong>04</strong> / Electric Off-Road Flagship</span>
+              <span class="card-index"><strong>04</strong> / Electric Off-Road</span>
               <button class="card-zoom-btn" type="button" data-zoom-bike="surron">Inspect</button>
             </div>
 
@@ -1710,7 +1902,6 @@
               <span class="card-bg-word" aria-hidden="true">ELECTRIC</span>
               <svg id="svg-surron" viewBox="0 0 920 430" role="img" aria-label="Surron Electric off-road bike">
                 <ellipse cx="460" cy="390" rx="350" ry="16" fill="url(#g-shadow)"/>
-                <!-- Rear Knobby Moto Wheel -->
                 <circle cx="220" cy="284" r="102" fill="none" stroke="url(#g-tire)" stroke-width="30" stroke-dasharray="13 5"/>
                 <circle cx="220" cy="284" r="76" fill="none" stroke="#2c2c27" stroke-width="8"/>
                 <circle cx="220" cy="284" r="71" fill="none" stroke="var(--olive)" stroke-width="2"/>
@@ -1720,10 +1911,8 @@
                   <line x1="170" y1="234" x2="222" y2="282"/><line x1="270" y1="334" x2="218" y2="286"/>
                   <line x1="270" y1="234" x2="224" y2="286"/><line x1="170" y1="334" x2="216" y2="282"/>
                 </g>
-                <!-- Oversized Rear Sprocket -->
                 <circle cx="220" cy="284" r="36" fill="#23231f" stroke="var(--olive)" stroke-width="3" stroke-dasharray="6 3"/>
                 <circle cx="220" cy="284" r="15" fill="url(#g-bronze)"/>
-                <!-- Front Knobby Moto Wheel -->
                 <circle cx="700" cy="284" r="102" fill="none" stroke="url(#g-tire)" stroke-width="30" stroke-dasharray="13 5"/>
                 <circle cx="700" cy="284" r="76" fill="none" stroke="#2c2c27" stroke-width="8"/>
                 <circle cx="700" cy="284" r="71" fill="none" stroke="var(--olive)" stroke-width="2"/>
@@ -1735,13 +1924,9 @@
                 </g>
                 <circle cx="700" cy="284" r="36" fill="none" stroke="url(#g-steel)" stroke-width="4" stroke-dasharray="10 3"/>
                 <circle cx="700" cy="284" r="14" fill="#181815" stroke="var(--bronze)" stroke-width="2"/>
-
-                <!-- Swingarm + Chainline -->
                 <path d="M 220 284 L 402 288" stroke="url(#g-frame-dark)" stroke-width="20" stroke-linecap="round"/>
                 <line x1="220" y1="252" x2="424" y2="288" stroke="#a29f95" stroke-width="3.5" stroke-dasharray="6 3"/>
                 <line x1="220" y1="318" x2="424" y2="324" stroke="#858379" stroke-width="3.5" stroke-dasharray="6 3"/>
-
-                <!-- Rear Monoshock Coil -->
                 <line x1="356" y1="284" x2="422" y2="202" stroke="#2c2c27" stroke-width="18" stroke-linecap="round"/>
                 <g stroke="var(--bronze)" stroke-width="4" stroke-linecap="round">
                   <line x1="364" y1="264" x2="386" y2="274"/>
@@ -1749,11 +1934,8 @@
                   <line x1="382" y1="236" x2="404" y2="246"/>
                   <line x1="391" y1="222" x2="413" y2="232"/>
                 </g>
-
-                <!-- Forged Alloy Perimeter Frame + Battery Bay -->
                 <path d="M 412 296 L 444 176 L 606 144 L 594 214 L 494 316 Z" fill="url(#g-frame-dark)" stroke="#4c4c43" stroke-width="2"/>
                 <path d="M 416 286 L 456 184 L 596 154 L 584 202" fill="none" stroke="url(#g-frame-olive)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-                <!-- Vertical 60V Removable Battery Pack -->
                 <rect x="492" y="152" width="66" height="128" rx="8" transform="rotate(14 525 216)" fill="#1c1c18" stroke="var(--olive)" stroke-width="2"/>
                 <g stroke="rgba(212,175,55,0.45)" stroke-width="2" transform="rotate(14 525 216)">
                   <line x1="504" y1="176" x2="546" y2="176"/>
@@ -1762,31 +1944,21 @@
                   <line x1="504" y1="230" x2="546" y2="230"/>
                 </g>
                 <text x="518" y="262" transform="rotate(14 525 216)" fill="var(--olive)" font-family="ui-monospace, monospace" font-size="11" font-weight="700" text-anchor="middle">60V</text>
-
-                <!-- Mid-Drive Electric Motor Housing -->
                 <circle cx="436" cy="300" r="34" fill="#23231f" stroke="#5f5f56" stroke-width="2.5"/>
                 <circle cx="436" cy="300" r="19" fill="url(#g-bronze)" opacity="0.9"/>
                 <circle cx="436" cy="300" r="9" fill="#121210"/>
-                <!-- Skid Plate -->
                 <path d="M 412 332 L 500 342 L 552 312" fill="none" stroke="#3c3c35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-
-                <!-- Moto Subframe & Flat Seat -->
                 <path d="M 278 158 L 486 154 L 460 176 L 318 184 Z" fill="#1b1b18" stroke="#4f4f47" stroke-width="1.5"/>
                 <path d="M 224 148 Q 280 144 338 164" fill="none" stroke="#2c2c27" stroke-width="12" stroke-linecap="round"/>
                 <path d="M 294 148 L 478 148 C 492 148, 492 162, 474 164 L 296 164 C 282 164, 282 148, 294 148 Z" fill="#141412" stroke="var(--olive)" stroke-width="1.6"/>
-                <!-- Foot Peg -->
                 <rect x="406" y="330" width="22" height="7" rx="2" fill="var(--olive)"/>
-
-                <!-- Inverted Moto Double-Crown Fork -->
                 <line x1="600" y1="120" x2="652" y2="210" stroke="url(#g-frame-dark)" stroke-width="20" stroke-linecap="round"/>
                 <line x1="646" y1="200" x2="700" y2="284" stroke="url(#g-bronze)" stroke-width="15" stroke-linecap="round"/>
                 <rect x="594" y="132" width="28" height="10" rx="3" transform="rotate(-26 608 137)" fill="#2d2d27" stroke="var(--olive)" stroke-width="1.5"/>
                 <rect x="614" y="166" width="28" height="10" rx="3" transform="rotate(-26 628 171)" fill="#2d2d27" stroke="var(--olive)" stroke-width="1.5"/>
-                <!-- Moto High Fender & LED Headlight Pod -->
                 <path d="M 604 166 Q 674 156 742 182" fill="none" stroke="#252520" stroke-width="13" stroke-linecap="round"/>
                 <rect x="618" y="106" width="20" height="24" rx="5" transform="rotate(-12 628 118)" fill="#181815" stroke="var(--bronze)" stroke-width="1.6"/>
                 <line x1="638" y1="112" x2="638" y2="124" stroke="#f2f0ea" stroke-width="3" stroke-linecap="round"/>
-                <!-- Moto Bars -->
                 <path d="M 596 116 L 560 88 L 534 90" fill="none" stroke="#2c2c27" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
                 <line x1="532" y1="90" x2="556" y2="88" stroke="var(--olive)" stroke-width="12" stroke-linecap="round"/>
               </svg>
@@ -1794,7 +1966,7 @@
 
             <div class="card-body">
               <h3 class="card-name">Surron Electric Bike</h3>
-              <p class="card-tagline">Forged alloy moto-inspired frame with instant mid-drive electric torque and removable 60V lithium pack.</p>
+              <p class="card-tagline">Forged alloy moto-inspired frame with instant mid-drive electric torque and removable 60V pack.</p>
 
               <ul class="card-specs">
                 <li>
@@ -1854,7 +2026,6 @@
     </div>
   </footer>
 
-  <!-- Enlarged Studio / Detail Crop Modal -->
   <dialog class="spec-dialog" id="spec-dialog" aria-labelledby="dialog-title">
     <div class="dialog-pad">
       <div class="dialog-head">
@@ -1875,11 +2046,12 @@
     (function () {
       var WHATSAPP = "27820000000";
       var PHONE_DISPLAY = "+27 82 000 0000";
+      var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
 
       var yearEl = document.getElementById("year");
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-      /* Generate subtle studio film grain via offscreen canvas */
+      /* Studio film grain via offscreen canvas */
       try {
         var grainCanvas = document.createElement("canvas");
         grainCanvas.width = 140;
@@ -1899,8 +2071,215 @@
           var layer = document.getElementById("grain-layer");
           if (layer) layer.style.backgroundImage = "url(" + grainCanvas.toDataURL("image/png") + ")";
         }
-      } catch (e) {
-        /* ignore canvas noise fallback */
+      } catch (e) {}
+
+      /* Category selection with sliding olive indicator, URL hash sync, keyboard support & FLIP/WAAPI transitions */
+      var catBar = document.getElementById("category-bar");
+      var catIndicator = document.getElementById("category-indicator");
+      var catButtons = Array.prototype.slice.call(document.querySelectorAll(".cat-btn"));
+      var catCards = Array.prototype.slice.call(document.querySelectorAll("#catalog-grid .poster-card"));
+      var catStatus = document.getElementById("category-status");
+      var activeCat = "all";
+      var token = 0;
+      var runningAnims = [];
+
+      var catLabels = {
+        all: "All Builds",
+        mtb: "Trail MTB",
+        bmx: "BMX",
+        chrome: "Chrome Cruiser",
+        electric: "Electric Off-Road"
+      };
+
+      function pad2(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function moveCatIndicator(btn, animate) {
+        if (!catBar || !catIndicator || !btn) return;
+        var barRect = catBar.getBoundingClientRect();
+        var btnRect = btn.getBoundingClientRect();
+        var x = btnRect.left - barRect.left;
+        var y = btnRect.top - barRect.top;
+        catIndicator.classList.toggle("is-animated", Boolean(animate) && !(prefersReduced && prefersReduced.matches));
+        catIndicator.style.width = btnRect.width + "px";
+        catIndicator.style.height = btnRect.height + "px";
+        catIndicator.style.transform = "translate3d(" + x + "px, " + y + "px, 0)";
+        catIndicator.classList.add("is-ready");
+      }
+
+      function cancelAnims() {
+        while (runningAnims.length) {
+          try { runningAnims.pop().cancel(); } catch (e) {}
+        }
+      }
+
+      function matchesCat(card, cat) {
+        return cat === "all" || card.getAttribute("data-category") === cat;
+      }
+
+      function selectCategory(nextCat, opts) {
+        var options = opts || {};
+        var targetBtn = catButtons.filter(function (b) {
+          return b.getAttribute("data-cat") === nextCat;
+        })[0] || catButtons[0];
+        if (!targetBtn) return;
+
+        var resolvedCat = targetBtn.getAttribute("data-cat");
+        if (resolvedCat === activeCat && !options.force) return;
+        activeCat = resolvedCat;
+        token += 1;
+        var myToken = token;
+
+        catButtons.forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b === targetBtn));
+        });
+        moveCatIndicator(targetBtn, !options.instant);
+        if (typeof targetBtn.scrollIntoView === "function" && !options.instant) {
+          targetBtn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
+
+        if (!options.skipHash && window.history && window.history.replaceState) {
+          var nextHash = resolvedCat === "all" ? "#catalog" : "#cat=" + resolvedCat;
+          window.history.replaceState(null, "", nextHash);
+        }
+
+        var staying = [];
+        var leaving = [];
+        var entering = [];
+        var firstRects = new Map();
+
+        catCards.forEach(function (card) {
+          var visible = !card.hidden;
+          var willShow = matchesCat(card, resolvedCat);
+          if (visible) firstRects.set(card, card.getBoundingClientRect());
+          if (visible && willShow) staying.push(card);
+          else if (visible && !willShow) leaving.push(card);
+          else if (!visible && willShow) entering.push(card);
+        });
+
+        var nextCount = staying.length + entering.length;
+        if (catStatus) {
+          catStatus.innerHTML = "Showing <strong>" + pad2(nextCount) + " / " + pad2(catCards.length) + "</strong> sheets &mdash; " + (catLabels[resolvedCat] || "Filtered");
+        }
+
+        cancelAnims();
+        var reduce = Boolean(prefersReduced && prefersReduced.matches) || Boolean(options.instant);
+        var canAnim = !reduce && typeof Element.prototype.animate === "function";
+
+        function applyLayoutState() {
+          leaving.forEach(function (c) {
+            c.hidden = true;
+            c.classList.remove("is-solo");
+            c.style.opacity = "";
+            c.style.transform = "";
+          });
+          entering.forEach(function (c) {
+            c.hidden = false;
+            c.style.opacity = "";
+            c.style.transform = "";
+          });
+          var makeSolo = nextCount === 1;
+          catCards.forEach(function (c) {
+            c.classList.toggle("is-solo", !c.hidden && makeSolo);
+          });
+        }
+
+        if (!canAnim) {
+          applyLayoutState();
+          return;
+        }
+
+        var leaveJobs = leaving.map(function (card) {
+          var a = card.animate(
+            [
+              { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
+              { opacity: 0, transform: "translate3d(0, 12px, 0) scale(0.96)" }
+            ],
+            { duration: 170, easing: "cubic-bezier(0.4, 0, 1, 1)", fill: "forwards" }
+          );
+          runningAnims.push(a);
+          return a.finished.catch(function () {});
+        });
+
+        function runEnterAndFlip() {
+          if (myToken !== token) return;
+          applyLayoutState();
+
+          staying.forEach(function (card) {
+            var first = firstRects.get(card);
+            var last = card.getBoundingClientRect();
+            if (!first) return;
+            var dx = first.left - last.left;
+            var dy = first.top - last.top;
+            if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+              var fa = card.animate(
+                [
+                  { transform: "translate3d(" + dx + "px, " + dy + "px, 0)" },
+                  { transform: "translate3d(0, 0, 0)" }
+                ],
+                { duration: 360, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+              );
+              runningAnims.push(fa);
+            }
+          });
+
+          entering.forEach(function (card, idx) {
+            var ea = card.animate(
+              [
+                { opacity: 0, transform: "translate3d(0, 18px, 0) scale(0.97)" },
+                { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" }
+              ],
+              {
+                duration: 340,
+                delay: idx * 45,
+                easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+                fill: "backwards"
+              }
+            );
+            runningAnims.push(ea);
+          });
+        }
+
+        if (leaveJobs.length) Promise.all(leaveJobs).then(runEnterAndFlip);
+        else runEnterAndFlip();
+      }
+
+      catButtons.forEach(function (btn, idx) {
+        btn.addEventListener("click", function () {
+          selectCategory(btn.getAttribute("data-cat"));
+        });
+        btn.addEventListener("keydown", function (e) {
+          var nextIdx = -1;
+          if (e.key === "ArrowRight") nextIdx = (idx + 1) % catButtons.length;
+          else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + catButtons.length) % catButtons.length;
+          else if (e.key === "Home") nextIdx = 0;
+          else if (e.key === "End") nextIdx = catButtons.length - 1;
+          if (nextIdx !== -1) {
+            e.preventDefault();
+            catButtons[nextIdx].focus();
+            selectCategory(catButtons[nextIdx].getAttribute("data-cat"));
+          }
+        });
+      });
+
+      function syncCatIndicator() {
+        var activeBtn = catBar && catBar.querySelector('.cat-btn[aria-pressed="true"]');
+        if (activeBtn) moveCatIndicator(activeBtn, false);
+      }
+
+      /* Apply hash category on load if present (e.g. #cat=bmx) */
+      var hashMatch = (window.location.hash || "").match(/^#cat=([a-z]+)$/i);
+      if (hashMatch && catLabels[hashMatch[1]]) {
+        selectCategory(hashMatch[1], { instant: true, skipHash: true, force: true });
+      } else {
+        selectCategory("all", { instant: true, skipHash: true, force: true });
+      }
+
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(syncCatIndicator);
+      window.addEventListener("resize", syncCatIndicator, { passive: true });
+      if (typeof ResizeObserver === "function" && catBar) {
+        new ResizeObserver(syncCatIndicator).observe(catBar);
       }
 
       /* Detail crop metadata */
@@ -1986,11 +2365,8 @@
         }
         var msg = "Hi Freddy's Bicycles, I'd like to ask about: " + opts.title + " (" + opts.meta + ").";
         dialogWa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
-        if (typeof dialog.showModal === "function") {
-          dialog.showModal();
-        } else {
-          dialog.setAttribute("open", "");
-        }
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else dialog.setAttribute("open", "");
       }
 
       if (dialog && dialogClose) {
@@ -2033,7 +2409,7 @@
         });
       });
 
-      /* Flagship bike zoom */
+      /* Flagship + catalog zoom */
       var heroBikeBtn = document.getElementById("hero-bike-btn");
       if (heroBikeBtn) {
         heroBikeBtn.addEventListener("click", function () {
@@ -2048,7 +2424,6 @@
         });
       }
 
-      /* Catalog bike zoom triggers */
       document.querySelectorAll("[data-zoom-bike]").forEach(function (el) {
         function triggerZoom() {
           var key = el.getAttribute("data-zoom-bike");
@@ -2071,10 +2446,9 @@
         });
       });
 
-      /* Subtle pointer parallax on flagship bike (desktop, respects reduced motion) */
-      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      /* Subtle pointer parallax on flagship bike */
       var heroSection = document.querySelector(".poster-hero");
-      if (!reduced && heroSection && heroBikeBtn && window.matchMedia("(pointer: fine)").matches) {
+      if (!(prefersReduced && prefersReduced.matches) && heroSection && heroBikeBtn && window.matchMedia("(pointer: fine)").matches) {
         heroSection.addEventListener("pointermove", function (e) {
           var rect = heroSection.getBoundingClientRect();
           var rx = (e.clientX - rect.left) / rect.width - 0.5;
