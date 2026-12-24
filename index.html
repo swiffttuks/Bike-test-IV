@@ -961,6 +961,41 @@ fab.addEventListener("click",openDr);dCls.addEventListener("click",closeDr);bd.a
 tFind.addEventListener("click",function(){setTab("finder");});tFaq.addEventListener("click",function(){setTab("faq");});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!dr.hidden)closeDr();});
 })();
+</script><script>
+  const INVENTORY = {
+    "bmx-pro": { stock: 4, status: "in-stock" },
+    "city-cruiser": { stock: 0, status: "sold-out" }
+  };
 </script>
+<script>
+  const INVENTORY = {
+    "bmx-pro": { stock: 4, status: "in-stock" },
+    "city-cruiser": { stock: 0, status: "sold-out" }
+  };
+
+  function applyInventory() {
+    document.querySelectorAll("[data-id]").forEach((card) => {
+      const id = card.dataset.id;
+      const item = INVENTORY[id];
+      if (!item) return;
+
+      const badge = card.querySelector(".stock-badge");
+      const btn = card.querySelector(".order-btn");
+      const isSoldOut = item.status === "sold-out" || item.stock <= 0;
+
+      if (badge) {
+        badge.textContent = isSoldOut ? "SOLD OUT" : `${item.stock} LEFT`;
+      }
+      if (btn) {
+        btn.disabled = isSoldOut;
+        btn.textContent = isSoldOut ? "Sold Out" : "Add to Order";
+      }
+      card.classList.toggle("is-sold-out", isSoldOut);
+    });
+  }
+
+  applyInventory();
+</script>
+
 </body>
 </html>
